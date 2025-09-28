@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Selbsttest Beziehungsmotive</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h2 { color: #2c3e50; }
+    .section { margin-bottom: 30px; }
+    label { display: block; margin: 10px 0 5px; }
+    input[type="range"] { width: 100%; }
+    button { padding: 10px 20px; font-size: 16px; }
+    .result { margin-top: 30px; padding: 20px; background: #f4f4f4; border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+  <h1>Psychologischer Selbsttest: Beziehungsmotive & Schemata</h1>
+  <p>Bewerte jede Aussage von <strong>1 (trifft gar nicht zu)</strong> bis <strong>5 (trifft voll und ganz zu)</strong>. Am Ende erhältst du eine Einschätzung deiner Beziehungsschemata.</p>
+
+  <form id="testForm">
+
+    <!-- Solidarität -->
+    <div class="section">
+      <h2>🤝 Solidarität</h2>
+      <label>Ich habe oft das Gefühl, dass ich auf mich allein gestellt bin.</label>
+      <input type="range" min="1" max="5" name="solidaritaet1">
+      <label>Wenn ich Hilfe brauche, rechne ich nicht damit, sie zu bekommen.</label>
+      <input type="range" min="1" max="5" name="solidaritaet2">
+      <label>Ich wünsche mir, dass andere bedingungslos für mich da sind.</label>
+      <input type="range" min="1" max="5" name="solidaritaet3">
+    </div>
+
+    <!-- Verlässlichkeit -->
+    <div class="section">
+      <h2>🔒 Verlässlichkeit</h2>
+      <label>Ich habe Angst, dass Menschen mich plötzlich verlassen könnten.</label>
+      <input type="range" min="1" max="5" name="verlaesslichkeit1">
+      <label>Ich passe mich stark an, um Beziehungen nicht zu gefährden.</label>
+      <input type="range" min="1" max="5" name="verlaesslichkeit2">
+      <label>Ich wünsche mir absolute Treue, egal was passiert.</label>
+      <input type="range" min="1" max="5" name="verlaesslichkeit3">
+    </div>
+
+    <!-- Autonomie -->
+    <div class="section">
+      <h2>🧭 Autonomie</h2>
+      <label>Ich habe das Gefühl, dass andere oft über mich bestimmen wollen.</label>
+      <input type="range" min="1" max="5" name="autonomie1">
+      <label>Ich reagiere empfindlich, wenn jemand mir Ratschläge gibt.</label>
+      <input type="range" min="1" max="5" name="autonomie2">
+      <label>Ich ziehe mich zurück, wenn ich mich kontrolliert fühle.</label>
+      <input type="range" min="1" max="5" name="autonomie3">
+    </div>
+
+    <button type="button" onclick="auswerten()">Selbsteinschätzung anzeigen</button>
+  </form>
+
+  <div id="result" class="result" style="display:none;"></div>
+
+  <script>
+    function auswerten() {
+      const form = document.forms["testForm"];
+      const result = document.getElementById("result");
+      let solidaritaet = 0, verlaesslichkeit = 0, autonomie = 0;
+
+      solidaritaet += parseInt(form["solidaritaet1"].value);
+      solidaritaet += parseInt(form["solidaritaet2"].value);
+      solidaritaet += parseInt(form["solidaritaet3"].value);
+
+      verlaesslichkeit += parseInt(form["verlaesslichkeit1"].value);
+      verlaesslichkeit += parseInt(form["verlaesslichkeit2"].value);
+      verlaesslichkeit += parseInt(form["verlaesslichkeit3"].value);
+
+      autonomie += parseInt(form["autonomie1"].value);
+      autonomie += parseInt(form["autonomie2"].value);
+      autonomie += parseInt(form["autonomie3"].value);
+
+      let feedback = "<h2>🧾 Deine Auswertung</h2>";
+
+      feedback += "<h3>Solidarität</h3>";
+      if (solidaritaet >= 12) {
+        feedback += "Du zeigst deutliche Hinweise auf ein Bedürfnis nach bedingungsloser Unterstützung. Möglicherweise liegen kompensatorische oder dysfunktionale Schemata vor.";
+      } else if (solidaritaet >= 8) {
+        feedback += "Du hast ein ausgeprägtes Bedürfnis nach Solidarität, das gelegentlich zu Enttäuschung führen kann.";
+      } else {
+        feedback += "Solidarität scheint für dich weniger konfliktbeladen zu sein.";
+      }
+
+      feedback += "<h3>Verlässlichkeit</h3>";
+      if (verlaesslichkeit >= 12) {
+        feedback += "Du strebst stark nach stabilen Beziehungen und könntest dabei zu Überanpassung oder rigiden Erwartungen neigen.";
+      } else if (verlaesslichkeit >= 8) {
+        feedback += "Du wünschst dir Verlässlichkeit, bist aber flexibel im Umgang mit Beziehungsschwankungen.";
+      } else {
+        feedback += "Verlässlichkeit ist für dich kein stark konfliktbeladenes Thema.";
+      }
+
+      feedback += "<h3>Autonomie</h3>";
+      if (autonomie >= 12) {
+        feedback += "Du zeigst ein hohes Bedürfnis nach Selbstbestimmung und reagierst möglicherweise empfindlich auf Einmischung.";
+      } else if (autonomie >= 8) {
+        feedback += "Autonomie ist dir wichtig, aber du kannst auch Kompromisse eingehen.";
+      } else {
+        feedback += "Autonomie scheint für dich weniger konfliktbeladen zu sein.";
+      }
+
+      result.innerHTML = feedback;
+      result.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
